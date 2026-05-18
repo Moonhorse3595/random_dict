@@ -6,4 +6,4 @@ with open("dict.txt", "r") as f:
     words = f.read().splitlines()
 @app.route('/')
 def home():
-    return words[randbelow(len(words))]
+    return f"<h2>{words[randbelow(len(words))]}</h2><h1>再抽一次請刷新"
