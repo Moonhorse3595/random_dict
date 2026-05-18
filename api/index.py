@@ -1,11 +1,9 @@
 from flask import Flask
+from secrets import randbelow
 
 app = Flask(__name__)
-
+with open("dict.txt", "r") as f:
+    words = f.read().splitlines()
 @app.route('/')
 def home():
-    return 'Hello, World!'
-
-@app.route('/about')
-def about():
-    return 'About'
+    return words[randbelow(len(words))]
